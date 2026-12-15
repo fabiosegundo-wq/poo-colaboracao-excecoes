@@ -64,8 +64,8 @@ inline double adquirir(const IFonteLeitura& fonte, bool disponivel,
                       bool calibrada, int& abertas) {
     Sessao sessao{abertas};
     if (!disponivel) throw FalhaLeitura("fonte indisponivel");
-    // ETAPA GUIADA: se disponivel, mas sem calibracao, lance FalhaCalibracao.
-    (void)calibrada;
+    // Disponivel, mas sem calibracao: a leitura existiria, mas nao seria confiavel.
+    if (!calibrada) throw FalhaCalibracao("fonte sem calibracao");
     return fonte.valor();
 }
 
